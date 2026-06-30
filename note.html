@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloco de Notas</title>
+    <style>
+        .container{
+            width:900px;
+            height:600px;
+            background:#f2f2f2;
+            border-radius:10px;
+            display:flex;
+        }
+
+        .lista{
+            width:250px;
+            border-right:1px solid #ddd;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .lista h2{
+            padding:20px;
+            text-align:center;
+        }
+        .nota{
+            padding:15px;
+            border-bottom:1px solid #ddd;
+            cursor:pointer;
+        }
+        #listaNotas{
+            display: flex;
+            flex-direction: column;
+            
+        }
+
+        .editor{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+            padding:20px;
+        }
+
+        #titulo{
+            padding:10px;
+            font-size:20px;
+            margin-bottom:15px;
+        }
+
+        #texto{
+            flex:1;
+            padding:10px;
+            font-size:16px;
+        }
+
+        .botoes{
+            margin-top:15px;
+            display:flex;
+            justify-content:space-between;
+            
+        }
+
+        button{
+            padding:10px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="lista">
+            <h2>Notas</h2>
+
+            <div id="listaNotas"></div>
+        </div>
+
+        <div class="editor">
+
+            <input
+                type="text"
+                id="titulo"
+                placeholder="Título">
+
+            <textarea
+                id="texto"
+                placeholder="Escreva sua nota..."></textarea>
+
+            <div class="botoes">
+                <button id="nova">Nova Nota</button>
+                <button id="salvar">Salvar</button>
+                <button id="excluir">Excluir</button>
+            </div>
+
+        </div>
+
+    </div>
+        
+    <script>
+        let notas = [];
+        let notaSelecionada = null;
+
+        const textDiv = document.getElementById("texto");
+        const textTitle = document.getElementById("titulo");
+        const salvar = document.getElementById("salvar");
+        const nova = document.getElementById("nova");
+        const excluir = document.getElementById("excluir");
+        const listaNotas = document.getElementById("listaNotas");
+
+        function carregarNotas() {
+            const textoJSON = localStorage.getItem("texto");
+            if (textoJSON) {
+                notas = JSON.parse(textoJSON);
+            } else {
+                notas = [];
+            }
+        }
+
+        function salvarNotas() {
+            localStorage.setItem("texto", JSON.stringify(notas));
+        }
+
+        function listarNotas() {
+
+            listaNotas.innerHTML = "";
+
+            notas.forEach((nota) => {
+
+                const botao = document.createElement("button");
+                botao.textContent = nota.titulo;
+                botao.classList.add("nota");
+
+                botao.addEventListener("click", () => {
+
+                    notaSelecionada = nota;
+
+                    textTitle.value = nota.titulo;
+                    textDiv.value = nota.texto;
+
+                });
+
+                listaNotas.appendChild(botao);
+
+            });
+
+        }
+        nova.addEventListener("click", () => {
+
+            notaSelecionada = null;
+            textTitle.value = "";
+            textDiv.value = "";
+
+        });
+
+        salvar.addEventListener("click", () => {
+            //Nota selecionada ou é nova
+            if (notaSelecionada) {
+                notaSelecionada.titulo = textTitle.value;
+                notaSelecionada.texto = textDiv.value;
+            } else {
+                const nota = {
+                    id: Date.now(),
+                    titulo: textTitle.value,
+                    texto: textDiv.value
+                };
+                notas.push(nota);
+
+            }
+
+            salvarNotas();
+            listarNotas();
+            notaSelecionada = null;
+
+        });
+
+        excluir.addEventListener("click", () => {
+            notas = notas.filter((n) => n.id !== notaSelecionada.id);
+            salvarNotas();
+            listarNotas();
+            notaSelecionada = null;
+             textTitle.value = "";
+            textDiv.value = "";
+        });
+
+        carregarNotas();
+        listarNotas();
+    </script>
+</body>
+</html>

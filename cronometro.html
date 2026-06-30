@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronômetro</title>
+    <style>
+        .container{
+            display: flex;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            width: 600px;
+            height: 400px;
+            background-color: rgb(57, 83, 105);
+            flex-direction: row;
+
+        }
+        .box-temp{
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            width: 60%;
+            align-items: center;
+            justify-content: center;
+        }
+        .botoes{
+            display: flex;
+            flex-direction: row;
+        }
+        #tempo{
+            margin: 50px;
+            font-size: 60px;
+        }
+        .paradas{
+            display: flex;
+            background-color: aliceblue;
+            width: 40%;
+            align-items: center;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+    </style>
+
+</head>
+<body>
+    
+    <div class="container">
+        <div class="box-temp">
+
+            <div id="tempo">00:00:00</div>
+            <div class="botoes">
+                <button class="botao" id="inicio">Iniciar</button>
+                <button class="botao" id="parada">Parar</button>
+                <button class="botao" id="pausa">Pausar</button>
+            </div>
+        </div>
+        <div class="paradas">
+            <h1>Paradas</h1>
+            <li id="lista"></li>
+        </div>
+    </div>
+
+<script>
+    let start = document.getElementById("inicio");
+    let pausa = document.getElementById("pausa");
+    let parar = document.getElementById("parada");
+    let tempo = document.getElementById("tempo");
+    let lista = document.getElementById("lista");
+    let intervalo = null;
+    let inicio = 0;
+    let tempoPausado = 0;
+    let rodando = 0;
+    let pausado = 0;
+
+    function atualizar() {
+        let tempoDecorrido = Date.now() - inicio;
+        let totalSegundos = Math.floor(tempoDecorrido/1000);
+        let minutos= Math.floor(totalSegundos/60);
+        let segundos=totalSegundos%60;
+        tempo.textContent=minutos + ":"+segundos;
+    }
+
+    start.addEventListener("click", () => {
+
+        if (rodando){
+             return;
+        }
+        inicio = Date.now() - tempoPausado;
+
+        intervalo = setInterval(atualizar, 1000);
+        atualizar();
+        rodando = 1;
+    });
+
+    pausa.addEventListener("click", () => {
+
+        if (rodando==0){
+          return;  
+        } 
+        clearInterval(intervalo);
+        tempoPausado = Date.now() - inicio;
+        rodando = 0;
+        pausado = 1;
+    });
+
+    parar.addEventListener("click", () => {
+        if(rodando==0 && pausado==0){
+            return;
+        }
+
+        clearInterval(intervalo);
+        //adicionar item na lista
+        let item = document.createElement("li");
+        item.textContent = tempo.textContent;
+        lista.appendChild(item);
+
+        tempo.textContent = "00:00:00";
+
+        tempoPausado = 0;
+        inicio = 0;
+        rodando = 0;
+        pausado = 0;
+    });
+</script>
+</body>
+</html>

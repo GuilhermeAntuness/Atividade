@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+        .container{
+            display: flex;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform:translate(-50%,-50%);
+            background-color: rgb(233, 232, 231);
+            width: 400px;
+            height: 500px;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+
+        }
+        #resultado{
+            display: flex;
+            background-color: aliceblue;
+            width: 90%;
+            height: 50px;
+            justify-content: end;
+            padding: 10px;
+
+
+
+            
+        }
+        .op{
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            
+
+        }
+        .box-op{
+            flex: 1;
+            margin: 10px;
+            height: 50px;
+            background-color: rgb(201, 201, 201);
+        }
+        .painel{
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            width: 95%;
+            height: 100%;
+
+        }
+        .numeros{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: repeat(4, 1fr);
+            
+            
+        }
+        .box{
+            margin: 5px;
+        }
+        #igual{
+            margin: 5px;
+            background-color: rgb(77, 144, 254);
+            
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div id="resultado">0</div>
+        <div class="op" id="operacao">
+            <button class= "box-op" id="somar">+</button>
+            <button class= "box-op" id="diminuir">-</button>
+            <button class= "box-op" id="multiplicar">*</button>
+            <button class= "box-op" id="dividir">/</button>
+        </div>
+        <div class="painel">
+            <div class="numeros">
+                <button class= "box" id="num-1">1</button>
+                <button class= "box" id="num-2">2</button>
+                <button class= "box" id="num-3">3</button>
+                <button class= "box" id="num-4">4</button>
+                <button class= "box" id="num-5">5</button>
+                <button class= "box" id="num-6">6</button>
+                <button class= "box" id="num-7">7</button>
+                <button class= "box" id="num-8">8</button>
+                <button class= "box" id="num-9">9</button>
+                <button class= "box" id="num-10">0</button>
+                <button class= "box" id="num-11">.</button>
+                <button class= "box" id="num-12">C</button>
+            </div>
+            <button id="igual">=</button>
+        </div>
+    </div>
+
+
+
+    <script>
+        let resultado = document.getElementById("resultado");
+        let numeros=document.querySelectorAll(".box");
+        let operacao=document.querySelectorAll(".box-op");
+        let igual=document.getElementById("igual")
+        let mostrouResultado=0;
+
+        numeros.forEach((n)=>{
+            n.addEventListener("click",()=>{
+                //Verificar se o valor digitado é C, zera e encerra
+                if(n.textContent=="C"){
+                    resultado.textContent="0";
+                    return;
+                }
+                if (n.textContent == ".") {
+                   //expressão regular
+                    let ultimoNumero = resultado.textContent.split(/[+\-*/]/).pop();
+                    if (ultimoNumero.includes(".")) {
+                        return;
+                    }
+                }
+                //verifica se o visor está zerado
+                if(resultado.textContent=="0" || mostrouResultado==1){
+                    resultado.textContent=n.textContent;
+                    mostrouResultado=0;
+                }else{
+                    resultado.textContent+=n.textContent;                
+                }  
+            })
+        })
+
+        operacao.forEach((op)=>{
+
+            op.addEventListener("click",()=>{
+                let ultimoCaractere=resultado.textContent[resultado.textContent.length-1];
+                if(resultado.textContent=="0"){
+                    return;
+                }else if(ultimoCaractere !="+" && ultimoCaractere!="-"
+                    && ultimoCaractere != "/" && ultimoCaractere!="*"
+                ){
+                    resultado.textContent+=op.textContent;
+                    //confirma que o usuario clicou em uma operação apos clicar em igual.
+                    if(mostrouResultado==1){
+                        mostrouResultado=0;
+                    }
+                }
+            })
+        })
+
+        igual.addEventListener("click",()=>{
+            let ultimoCaractere=resultado.textContent[resultado.textContent.length-1];
+            //confirmar se o ultimo caracter não é uma operacao, se for remove o ultimo elemento    
+            if(ultimoCaractere =="+" || ultimoCaractere=="-"
+                    || ultimoCaractere == "/" || ultimoCaractere=="*"
+                ){resultado.textContent=resultado.textContent.slice(0,resultado.textContent.length-1)}
+
+            resultado.textContent=eval(resultado.textContent);
+            mostrouResultado=1;
+        })
+
+
+
+    </script>
+
+
+
+</body>
+</html>
