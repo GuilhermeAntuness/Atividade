@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            height: 100vh;
+            display: grid;
+            grid-template-areas: 
+            "header header header"
+            "sidebar banner rightas"
+            "sidebar main rightas"
+            "sidebar content1 rightas"
+            "footer footer footer"
+            ;
+            grid-template-rows: 100px 100px 1fr 100px 100px;
+            grid-template-columns: 1fr 5fr 1fr;
+            gap: 10px;
+
+        }
+        @media screen and (max-width:600px){
+            .container{
+                display: grid;
+                grid-template-areas: 
+                    "header  "
+                    "banner "
+                    "sidebar"
+                    "main   "
+                    "rightas"
+                    "content1"
+                    "footer  "
+                ;
+            }
+        }
+        #box-1{
+            background-color: rgb(247, 140, 0);
+            grid-area: header;
+        }
+        #box-2{background-color: aqua;
+
+            grid-area: main;}
+        #box-3{background-color: violet;
+
+            grid-area: sidebar;}
+        #box-4{background-color: brown;
+            grid-area: footer;}
+        #box-5{background-color: rgb(67, 167, 137);
+            grid-area: banner;}
+        #box-6{background-color: rgb(91, 36, 153);
+            grid-area: content1;}
+        #box-7{background-color: rgb(243, 255, 80);
+            grid-area: rightas;}
+
+        </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box" id="box-1">Header</div>
+        <div class="box" id="box-2">main</div>
+        <div class="box" id="box-3">sidebar</div>
+        <div class="box" id="box-4">footer</div>
+        <div class="box" id="box-5">footer</div>
+        <div class="box" id="box-6">footer</div>
+        <div class="box" id="box-7">Right Aside</div>
+
+    </div>
+</body>
+</html>
